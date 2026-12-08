@@ -1,0 +1,53 @@
+# Continuous integration for the unit tests of the utility library.
+# Runs on every push (commit) and pull request: installs Node.js and the packages, runs the
+# Mocha test suites under c8 (coverage), uploads the HTML test report and sends the coverage
+# to Coveralls.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Run unit tests with coverage
+        run: npm run coverage
+
+      - name: Check stricter coverage threshold for money-related files
+        if: always()
+        run: npm run coverage:money
+
+      - name: Upload HTML test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochawesome-report-node-${{ matrix.node-version }}
+          path: reports/
+
+      - name: Upload coverage report to Coveralls
+        if: always() && matrix.node-version == '22.x'
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path-to-lcov: coverage/lcov.info

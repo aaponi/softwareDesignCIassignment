@@ -1,0 +1,9 @@
+{
+  "all": true,
+  "src": ["src"],
+  "include": ["src/*.js"],
+  "exclude": ["src/.internal/**", "test/**", "node_modules/**"],
+  "reporter": ["text-summary", "text"],
+  "reports-dir": "coverage-all",
+  "check-coverage": false
+}

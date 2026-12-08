@@ -1,0 +1,23 @@
+{
+  "all": false,
+  "include": [
+    "src/toNumber.js",
+    "src/ceil.js",
+    "src/chunk.js",
+    "src/isEmpty.js",
+    "src/add.js",
+    "src/reduce.js",
+    "src/filter.js",
+    "src/get.js",
+    "src/clamp.js",
+    "src/toInteger.js"
+  ],
+  "exclude": ["src/.internal/**", "test/**", "node_modules/**"],
+  "reporter": ["text", "lcov", "html"],
+  "reports-dir": "coverage",
+  "check-coverage": true,
+  "per-file": true,
+  "lines": 90,
+  "branches": 80,
+  "functions": 100
+}

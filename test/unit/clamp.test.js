@@ -26,9 +26,6 @@ describe('[Phase 2 added] clamp - page and quantity bounds', () => {
   it('UT-CLAMP-07 a NaN bound becomes 0 and the lower bound then wins', () => {
     expect(clamp(3, 1, NaN)).to.equal(1)
   })
-  it('UT-CLAMP-12 a NaN lower bound becomes 0', () => {
-    expect(clamp(-3, NaN, 5)).to.equal(0)
-  })
   it('UT-CLAMP-08 handles equal bounds', () => {
     expect(clamp(7, 4, 4)).to.equal(4)
     expect(clamp(1, 4, 4)).to.equal(4)
@@ -47,5 +44,8 @@ describe('[Phase 2 added] clamp - page and quantity bounds', () => {
     expect(clamp(-4, 1, 10)).to.equal(1)
     expect(clamp(4, 1, 10)).to.equal(4)
     expect(clamp(50, 1, 10)).to.equal(10)
+  })
+  it('UT-CLAMP-12 a NaN lower bound becomes 0', () => {
+    expect(clamp(-3, NaN, 5)).to.equal(0)
   })
 })
